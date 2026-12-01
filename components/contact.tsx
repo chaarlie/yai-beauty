@@ -29,11 +29,12 @@ export function Contact({ business, dict, options }: Props) {
         </div>
 
         <div className="border-t border-rule-dark pt-6.5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12.5">
+          {/* The 4:5 frame crops the 2:3 photo; taking the crop from lower down keeps the whole tray. */}
           <PhotoSlot
             label={dict.footer.placePhoto}
-            src={imageUrl("salon-areas/spa-21.webp")}
+            src={imageUrl("salon-areas/spa-16.webp")}
             parallax={false}
-            focus="50% 50%"
+            focus="50% 75%"
             className="aspect-4/5 w-full max-w-[360px]"
           />
           <address className="mt-7 text-[14px] leading-[1.8] text-on-dark-body not-italic">
