@@ -3,7 +3,8 @@
  *
  * Yasmin's editable content — services with their prices, and offers — comes
  * from Sanity, which /admin writes to. `services.json` keeps what she doesn't
- * edit: categories, business details and the before/after pairs. Nothing
+ * edit: categories, business details, the before/after pairs and the studio
+ * gallery. Nothing
  * outside this file should import the JSON directly, and nothing outside this
  * file should know where content lives.
  */
@@ -274,6 +275,34 @@ export async function getResults(): Promise<ResultPair[]> {
         focus: entry.focus,
       };
     });
+}
+
+export type GalleryChapter = "cabina" | "detalles" | "balcon";
+
+export type GalleryPhoto = {
+  /** The full photograph, opened in the viewer. */
+  src: string;
+  /** The 480px copy shown in the grid. */
+  thumb: string;
+  chapter: GalleryChapter;
+  /** What the photo shows, in the page's language: its alt text and caption. */
+  alt: string;
+};
+
+type GalleryEntry = { file: string; chapter: GalleryChapter; es: string; en: string };
+
+/**
+ * The studio gallery in display order. Each photo has two files in the bucket:
+ * the original in salon-areas/, which the viewer opens, and a 480px copy of the
+ * same name in salon-areas/thumbs/, which keeps the grid light on a phone.
+ */
+export function getGallery(lang: Locale): GalleryPhoto[] {
+  return (data.gallery as GalleryEntry[]).map((entry) => ({
+    src: imageUrl(`salon-areas/${entry.file}`),
+    thumb: imageUrl(`salon-areas/thumbs/${entry.file}`),
+    chapter: entry.chapter,
+    alt: entry[lang],
+  }));
 }
 
 /** Plain name — booking form options and the WhatsApp message Yai receives. */
