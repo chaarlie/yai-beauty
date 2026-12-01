@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { preload } from "react-dom";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { GalleryChapter, GalleryPhoto } from "@/lib/content";
@@ -28,7 +29,9 @@ const twoDigits = (n: number) => String(n).padStart(2, "0");
  * it. Arrow keys, the arrow buttons and a sideways swipe move between photos.
  */
 export function GalleryGrid({ photos, copy, instagram }: Props) {
+  const reduce = useReducedMotion();
   const [filter, setFilter] = useState<Filter>("all");
+  const [hovered, setHovered] = useState<Filter | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -86,27 +89,42 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
 
   return (
     <>
+      {/* Styled like the header nav (primary-nav.tsx): the same type and colors,
+          and one clay underline that slides to the tab under the cursor, then
+          back to the chosen one when the cursor leaves. */}
       <div
         role="group"
         aria-label={copy.filterLabel}
-        className="mt-7 flex gap-6 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-rule)] [scrollbar-width:none] lg:mt-10 lg:gap-8 [&::-webkit-scrollbar]:hidden"
+        onMouseLeave={() => setHovered(null)}
+        className="mt-7 flex gap-5 overflow-x-auto [scrollbar-width:none] lg:mt-10 lg:gap-7 [&::-webkit-scrollbar]:hidden"
       >
         {filters
           .filter(({ count }) => count > 0)
-          .map(({ id, label, count }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={id === filter}
-              onClick={() => setFilter(id)}
-              className={`t-button-sm inline-flex min-h-11 shrink-0 items-center gap-2 border-b whitespace-nowrap transition-colors ${
-                id === filter ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
-              }`}
-            >
-              {label}
-              <span className="text-[11px] font-normal tracking-[0.18em] text-eyebrow">{count}</span>
-            </button>
-          ))}
+          .map(({ id, label, count }) => {
+            const isOn = (hovered ?? filter) === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === filter}
+                onClick={() => setFilter(id)}
+                onMouseEnter={() => setHovered(id)}
+                className={`t-nav relative inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap transition-colors duration-200 ${
+                  isOn ? "text-ink" : "text-secondary"
+                }`}
+              >
+                {label}
+                <span className="text-[11px] tracking-[0.18em] text-eyebrow">{count}</span>
+                {isOn ? (
+                  <motion.span
+                    layoutId="gallery-filter-underline"
+                    className="absolute right-0 bottom-2 left-0 h-[2px] bg-clay"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                ) : null}
+              </button>
+            );
+          })}
       </div>
 
       <ul className="mt-5 grid grid-cols-3 gap-1.5 md:grid-cols-4 md:gap-2.5 lg:mt-8 lg:grid-cols-6 lg:gap-3">
@@ -169,7 +187,7 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
               <button
                 type="button"
                 onClick={() => setOpen(null)}
-                className="t-button-sm inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 px-1.5 text-cream"
+                className="t-button-sm inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2.5 px-1.5 text-cream"
               >
                 <span className="sr-only md:not-sr-only">{copy.close}</span>
                 <Icon d={CLOSE} />
@@ -229,7 +247,7 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
                   aria-label={copy.goTo.replace("{n}", String(i + 1)).replace("{total}", String(shown.length))}
                   aria-current={i === index ? "true" : undefined}
                   onClick={() => setOpen(i)}
-                  className={`relative h-15 w-10 shrink-0 overflow-hidden bg-ink-raised transition-opacity ${
+                  className={`relative h-15 w-10 shrink-0 cursor-pointer overflow-hidden bg-ink-raised transition-opacity ${
                     i === index ? "opacity-100 ring-1 ring-cream ring-offset-2 ring-offset-ink" : "opacity-45 hover:opacity-80"
                   }`}
                 >
@@ -245,7 +263,7 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
 }
 
 const ROUND =
-  "size-12 shrink-0 place-items-center rounded-full border border-on-dark-field text-cream transition-colors hover:bg-cream/8 md:size-14";
+  "size-12 shrink-0 cursor-pointer place-items-center rounded-full border border-on-dark-field text-cream transition-colors hover:bg-cream/8 md:size-14";
 const CLOSE = "M6 6l12 12M18 6 6 18";
 const PREVIOUS = "m15 5-7 7 7 7";
 const NEXT = "m9 5 7 7-7 7";
