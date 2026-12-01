@@ -60,6 +60,11 @@
     scroll-behavior: smooth;
   }
 
+  /* While the gallery's photo viewer is open, the page behind it stays put. */
+  html:has(.gallery-viewer[open]) {
+    overflow: hidden;
+  }
+
   body {
     background: var(--color-cream);
     color: var(--color-ink);

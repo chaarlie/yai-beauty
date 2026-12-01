@@ -1,5 +1,5 @@
 {
-  "$comment": "Categories, business details and before/after pairs. The services themselves — names and prices — live in Sanity (`service` documents) and are edited in /admin; this file no longer lists them. Prices are in DOP, per session.",
+  "$comment": "Categories, business details, before/after pairs and the studio gallery. The services themselves — names and prices — live in Sanity (`service` documents) and are edited in /admin; this file no longer lists them. Prices are in DOP, per session.",
   "currency": "DOP",
   "priceDisplay": "RD$",
   "categories": [
@@ -48,6 +48,32 @@
     { "service": "laminado-cejas", "layout": "stacked", "focus": "50% 45%", "consent": null },
     { "service": "retiro-verrugas", "layout": "stacked", "focus": "50% 70%", "consent": null }
   ],
+  "gallery": [
+    { "file": "spa-04.webp", "chapter": "cabina", "es": "Cabina de tratamiento con la puerta del balcón abierta al mar", "en": "The treatment room, with the balcony door open to the sea" },
+    { "file": "spa-03.webp", "chapter": "detalles", "es": "Tocador con rosas blancas, algodón y un espejo de mano dorado", "en": "A vanity with white roses, cotton and a gold hand mirror" },
+    { "file": "spa-21.webp", "chapter": "balcon", "es": "Dos taburetes turquesa en el balcón, con palmas y el mar al fondo", "en": "Two turquoise stools on the balcony, with palms and the sea beyond" },
+    { "file": "20261012_0091.webp", "chapter": "cabina", "es": "Yai realizando un tratamiento facial a una clienta", "en": "Yai giving a client a facial" },
+    { "file": "spa-01.webp", "chapter": "cabina", "es": "Toallas enrolladas sobre la camilla, con velas y lámpara encendidas", "en": "Rolled towels on the treatment bed, with candles and a lamp lit" },
+    { "file": "spa-18.webp", "chapter": "balcon", "es": "Bandeja de café sobre la baranda del balcón, frente a la playa", "en": "A coffee tray on the balcony railing, facing the beach" },
+    { "file": "spa-02.webp", "chapter": "cabina", "es": "Vista general de la cabina, con la camilla y la lámpara de aro", "en": "The whole treatment room, with the bed and the ring light" },
+    { "file": "spa-15.webp", "chapter": "detalles", "es": "Bandeja con rosas, algodón, brochas y un espejo de mano dorado", "en": "A tray of roses, cotton, brushes and a gold hand mirror" },
+    { "file": "spa-23.webp", "chapter": "balcon", "es": "Taburete turquesa en el balcón, con vista a la playa entre palmas", "en": "A turquoise stool on the balcony, looking out to the beach between palms" },
+    { "file": "spa-05.webp", "chapter": "cabina", "es": "Camilla preparada con toallas, bajo la luz cálida de la lámpara", "en": "The bed made up with towels, in the lamp's warm light" },
+    { "file": "spa-09.webp", "chapter": "detalles", "es": "Pared azul con espejo, peces de madera y cuadros de caballitos de mar", "en": "A blue wall with a mirror, wooden fish and seahorse prints" },
+    { "file": "spa-17.webp", "chapter": "balcon", "es": "Bandeja de café en el balcón, con palmas y el mar de Sosúa", "en": "A coffee tray on the balcony, with palms and the sea at Sosúa" },
+    { "file": "spa-07.webp", "chapter": "cabina", "es": "Cabina con camilla, lámpara de aro y armarios de persiana", "en": "The treatment room's bed, ring light and louvered cupboards" },
+    { "file": "spa-06.webp", "chapter": "detalles", "es": "Repisa con velas encendidas, flores y lámpara", "en": "A shelf with lit candles, flowers and a lamp" },
+    { "file": "spa-19.webp", "chapter": "balcon", "es": "Taburetes turquesa y bandeja de café en la baranda, frente al mar", "en": "Turquoise stools and a coffee tray on the railing, facing the sea" },
+    { "file": "spa-14.webp", "chapter": "cabina", "es": "Cabina con luz de día, camilla y silla de trabajo", "en": "The treatment room in daylight, with the bed and a work chair" },
+    { "file": "spa-10.webp", "chapter": "detalles", "es": "Pasillo azul con espejo y cuadros, abierto a la cabina", "en": "A blue hallway with a mirror and prints, opening onto the treatment room" },
+    { "file": "spa-22.webp", "chapter": "balcon", "es": "Bandeja con tetera y taza de café sobre un taburete del balcón", "en": "A teapot and a cup of coffee on a tray, set on a balcony stool" },
+    { "file": "spa-12.webp", "chapter": "cabina", "es": "Camilla con toallas, lámpara de aro y repisas con velas", "en": "The bed with towels, the ring light and candlelit shelves" },
+    { "file": "spa-11.webp", "chapter": "detalles", "es": "Pasillo con detalles marinos que da a la cabina y al balcón", "en": "A hallway with seaside details, leading to the treatment room and balcony" },
+    { "file": "spa-20.webp", "chapter": "balcon", "es": "Bandeja de café en la baranda, con vista al jardín y la playa", "en": "A coffee tray on the railing, overlooking the garden and the beach" },
+    { "file": "spa-08.webp", "chapter": "cabina", "es": "Camilla con toallas junto a las repisas iluminadas", "en": "The bed with towels, beside the lit shelves" },
+    { "file": "spa-13.webp", "chapter": "cabina", "es": "La cabina lista, con velas encendidas en las repisas", "en": "The treatment room ready, with candles lit on the shelves" }
+  ],
   "$imageNote": "Photos live in the public Supabase bucket `yai-beauty`, not /public. A service's photo is its Sanity document's `image` field, a path inside the bucket (e.g. salon-areas/service-acne.webp).",
-  "$resultsNote": "Before/after pairs, read from treatments/<service>/before.webp and after.webp in the bucket. `consent` is the date the client signed written permission (YYYY-MM-DD): production builds skip a pair without one, while `next dev` shows them all. `layout` is \"stacked\" (before above after) or \"split\" (side by side); `focus` is the CSS object-position both halves crop to."
+  "$resultsNote": "Before/after pairs, read from treatments/<service>/before.webp and after.webp in the bucket. `consent` is the date the client signed written permission (YYYY-MM-DD): production builds skip a pair without one, while `next dev` shows them all. `layout` is \"stacked\" (before above after) or \"split\" (side by side); `focus` is the CSS object-position both halves crop to.",
+  "$galleryNote": "The Galería section, in display order. `file` is a photo in the bucket's salon-areas/ folder, and the grid shows the 480px copy of the same name in salon-areas/thumbs/, so a new photo needs both. `chapter` (cabina, detalles or balcon) is its filter tab; `es` and `en` say what it shows, used as its alt text and the viewer's caption."
 }

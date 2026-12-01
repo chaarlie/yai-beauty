@@ -139,6 +139,24 @@
     "signatureRole": "Cosmiatrist and esthetics professional",
     "photoLabel": "Yai carefully working on a client’s face"
   },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "heading": "Inside the studio",
+    "intro": "The treatment room, the details and the balcony overlooking the beach in Sosúa. Tap a photo to see it full size.",
+    "filterLabel": "Filter the photos",
+    "all": "All",
+    "chapters": {
+      "cabina": "Treatment room",
+      "detalles": "Details",
+      "balcon": "Balcony"
+    },
+    "viewerLabel": "Enlarged photo",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "Show photo {n} of {total}",
+    "instagram": "More photos on Instagram"
+  },
   "visit": {
     "eyebrow": "Your first visit",
     "steps": [

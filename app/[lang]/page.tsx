@@ -5,6 +5,7 @@ import {
   getBusiness,
   getCategories,
   getFeaturedServices,
+  getGallery,
   getPromos,
   getResults,
   getServices,
@@ -18,6 +19,7 @@ import { PromoCard } from "@/components/promo-card";
 import { ServiceList } from "@/components/service-list";
 import { ResultsGallery } from "@/components/results-gallery";
 import { About } from "@/components/about";
+import { Gallery } from "@/components/gallery";
 import { FirstVisit } from "@/components/first-visit";
 import { FaqList } from "@/components/faq-list";
 import { Contact } from "@/components/contact";
@@ -37,6 +39,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     getResults(),
   ]);
   const business = getBusiness();
+  const gallery = getGallery(lang);
 
   // Only pairs with signed consent reach a production build (see getResults);
   // the gallery is omitted entirely at zero.
@@ -85,6 +88,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         {results.length > 0 ? <ResultsGallery items={results} dict={dict} /> : null}
 
         <About dict={dict} />
+        {gallery.length > 0 ? <Gallery photos={gallery} business={business} dict={dict} /> : null}
         <FirstVisit dict={dict} />
         <FaqList dict={dict} />
         <Contact
