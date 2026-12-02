@@ -139,6 +139,24 @@
     "signatureRole": "Cosmiatra y profesional de la estética",
     "photoLabel": "Yai trabajando con atención en el rostro de una clienta"
   },
+  "gallery": {
+    "eyebrow": "Galería",
+    "heading": "Conoce el estudio",
+    "intro": "La cabina, los detalles y el balcón con vista a la playa en Sosúa. Toca una foto para verla en grande.",
+    "filterLabel": "Filtrar las fotos",
+    "all": "Todo",
+    "chapters": {
+      "cabina": "Cabina",
+      "detalles": "Detalles",
+      "balcon": "Balcón"
+    },
+    "viewerLabel": "Foto ampliada",
+    "close": "Cerrar",
+    "previous": "Foto anterior",
+    "next": "Foto siguiente",
+    "goTo": "Ver la foto {n} de {total}",
+    "instagram": "Más fotos en Instagram"
+  },
   "visit": {
     "eyebrow": "Tu primera visita",
     "steps": [
@@ -189,6 +207,7 @@
     "errorPhone": "Escribe un número de WhatsApp válido.",
     "opening": "Abriendo WhatsApp…",
     "prefillIntro": "Hola Yai, quiero solicitar una cita.",
+    "prefillOffer": "Oferta",
     "prefillName": "Nombre",
     "prefillPhone": "WhatsApp",
     "prefillTreatment": "Tratamiento",

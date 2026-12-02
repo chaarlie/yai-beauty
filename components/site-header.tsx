@@ -34,15 +34,18 @@ function Announcement({ text }: { text: string }) {
   );
 }
 
-/** "Reservar" in a tight bar, "Reservar por WhatsApp" where there's room. */
-function BookButtons({ short, long }: { short: string; long: string }) {
+/**
+ * "Reservar" in a tight bar, "Reservar por WhatsApp" where there's room. Both
+ * open the chat with a booking request, never an empty message.
+ */
+function BookButtons({ short, long, prefill }: { short: string; long: string; prefill: string }) {
   return (
     <>
       <span className="hidden sm:inline-flex xl:hidden">
-        <WhatsAppCTA label={short} variant="solid" arrow />
+        <WhatsAppCTA label={short} variant="solid" prefill={prefill} arrow />
       </span>
       <span className="hidden xl:inline-flex">
-        <WhatsAppCTA label={long} variant="solid" arrow />
+        <WhatsAppCTA label={long} variant="solid" prefill={prefill} arrow />
       </span>
     </>
   );
@@ -68,7 +71,7 @@ export function SiteHeader({ lang, dict, hasPromo, hasResults }: { lang: Locale;
               href={`/${otherLocale[lang]}/`}
               label={dict.nav.toggleLang}
             />
-            <BookButtons short={dict.nav.book} long={dict.nav.bookLong} />
+            <BookButtons short={dict.nav.book} long={dict.nav.bookLong} prefill={dict.form.prefillIntro} />
             <MobileNav items={items} openLabel={dict.nav.openMenu} closeLabel={dict.nav.closeMenu} />
           </div>
         </div>

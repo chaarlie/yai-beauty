@@ -18,6 +18,7 @@ export type BookingCopy = {
   errorPhone: string;
   opening: string;
   prefillIntro: string;
+  prefillOffer: string;
   prefillName: string;
   prefillPhone: string;
   prefillTreatment: string;
@@ -28,6 +29,8 @@ type Props = {
   options: BookingOption[];
   copy: BookingCopy;
   whatsapp: string;
+  /** On an offer's page: the message names the offer, so Yai knows where it came from. */
+  offer?: string;
 };
 
 // Hydration detection. Hoisted so the store identity is stable across renders.
@@ -40,8 +43,9 @@ const FIELD =
 // Visible labels over each field, small and spaced as in the proposal.
 const LABEL = "flex flex-col gap-2 text-[10px] leading-none tracking-[0.18em] text-on-dark-intro uppercase";
 
-function buildMessage(copy: BookingCopy, values: Record<string, string>): string {
+function buildMessage(copy: BookingCopy, values: Record<string, string>, offer?: string): string {
   const lines = [copy.prefillIntro, ""];
+  if (offer) lines.push(`${copy.prefillOffer}: ${offer}`);
   lines.push(`${copy.prefillName}: ${values.name}`);
   lines.push(`${copy.prefillPhone}: ${values.phone}`);
   if (values.treatment) lines.push(`${copy.prefillTreatment}: ${values.treatment}`);
@@ -58,7 +62,7 @@ function buildMessage(copy: BookingCopy, values: Record<string, string>): string
  * so the only state is the error the user has to see. It sits on the dark
  * contact band, which carries the heading and introduction.
  */
-export function BookingForm({ options, copy, whatsapp }: Props) {
+export function BookingForm({ options, copy, whatsapp, offer }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
@@ -95,7 +99,7 @@ export function BookingForm({ options, copy, whatsapp }: Props) {
       phone,
       treatment: String(data.get("treatment") ?? "").trim(),
       message: String(data.get("message") ?? "").trim(),
-    });
+    }, offer);
 
     // Opened synchronously inside the submit gesture so the popup blocker and
     // iOS both allow it. `wa.me` falls back to WhatsApp Web on desktop.
