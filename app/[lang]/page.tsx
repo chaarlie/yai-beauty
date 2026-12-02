@@ -95,11 +95,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           business={business}
           dict={dict}
           options={services.map((service) => ({ slug: service.slug, name: serviceName(service, lang) }))}
+          prefill={dict.form.prefillIntro}
         />
       </main>
 
       <SiteFooter lang={lang} dict={dict} />
-      <WhatsAppDock label={dict.nav.book} prefill={dict.hero.prefill} />
+      <WhatsAppDock label={dict.nav.book} prefill={dict.form.prefillIntro} />
     </>
   );
 }

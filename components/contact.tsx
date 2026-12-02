@@ -1,6 +1,7 @@
 import type { Business } from "@/lib/content";
 import type { Dictionary } from "@/lib/dictionaries";
 import { imageUrl } from "@/lib/content";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { BookingForm, type BookingOption } from "./booking-form";
 import { PhotoSlot } from "./photo-slot";
 import { SocialIcon } from "./social-icon";
@@ -10,10 +11,14 @@ type Props = {
   dict: Dictionary;
   /** Treatments for the form's list, already in the page's language. */
   options: BookingOption[];
+  /** What the WhatsApp number opens the chat with: the offer on an offer's page, a booking request elsewhere. */
+  prefill: string;
+  /** On an offer's page, the offer's title, which the form's message names too. */
+  offer?: string;
 };
 
 /** The proposal's dark band: the booking form, and where to find the studio — its balcony over the beach, then the address. */
-export function Contact({ business, dict, options }: Props) {
+export function Contact({ business, dict, options, prefill, offer }: Props) {
   const { address } = business;
 
   return (
@@ -25,7 +30,7 @@ export function Contact({ business, dict, options }: Props) {
             {dict.form.heading}
           </h2>
           <p className="max-w-[440px] text-[14px] leading-[1.65] text-on-dark-body">{dict.form.intro}</p>
-          <BookingForm copy={dict.form} whatsapp={business.whatsapp} options={options} />
+          <BookingForm copy={dict.form} whatsapp={business.whatsapp} options={options} offer={offer} />
         </div>
 
         <div className="border-t border-rule-dark pt-6.5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12.5">
@@ -49,7 +54,7 @@ export function Contact({ business, dict, options }: Props) {
             <p className="mb-5">{dict.footer.appointments}</p>
             {/* The number is how clients book, so it leads, large and straight to the chat. */}
             <a
-              href={business.whatsapp}
+              href={whatsappUrl(prefill)}
               target="_blank"
               rel="noopener noreferrer"
               className="group mb-6 inline-flex items-center gap-4 text-white hover:text-white"

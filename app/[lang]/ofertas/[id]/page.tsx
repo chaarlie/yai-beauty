@@ -61,13 +61,16 @@ export default async function OfferPage({ params }: PageProps<"/[lang]/ofertas/[
 
   const [dict, services] = await Promise.all([getDictionary(lang), getServices()]);
   const business = getBusiness();
+  // People land here from a shared offer, so every WhatsApp button on the page
+  // names it: Yai opens the chat already knowing which offer it's about.
+  const offerMessage = dict.promo.prefill.replace("{offer}", promo.title[lang]);
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-cream/95 backdrop-blur-sm">
         <div className="section-x flex items-center justify-between gap-6 py-3.5 lg:min-h-[86px]">
           <Wordmark href={`/${lang}/`} />
-          <WhatsAppCTA label={dict.nav.book} variant="solid" arrow />
+          <WhatsAppCTA label={dict.nav.book} variant="solid" prefill={offerMessage} arrow />
         </div>
       </header>
 
@@ -90,11 +93,13 @@ export default async function OfferPage({ params }: PageProps<"/[lang]/ofertas/[
           business={business}
           dict={dict}
           options={services.map((service) => ({ slug: service.slug, name: serviceName(service, lang) }))}
+          prefill={offerMessage}
+          offer={promo.title[lang]}
         />
       </main>
 
       <SiteFooter lang={lang} dict={dict} />
-      <WhatsAppDock label={dict.nav.book} prefill={dict.promo.prefill.replace("{offer}", promo.title[lang])} />
+      <WhatsAppDock label={dict.nav.book} prefill={offerMessage} />
     </>
   );
 }

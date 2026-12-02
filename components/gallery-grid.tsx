@@ -34,6 +34,7 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
   const [hovered, setHovered] = useState<Filter | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   const shown = useMemo(
@@ -51,6 +52,8 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
       return;
     }
     if (!el.open) el.showModal();
+    // When the thumbnail strip is wider than the screen, keep the current one in view.
+    strip.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
     // The photos either side start loading before anyone asks for them.
     preload(shown[(open + 1) % shown.length].src, { as: "image" });
     preload(shown[(open - 1 + shown.length) % shown.length].src, { as: "image" });
@@ -147,20 +150,22 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
           </li>
         ))}
         <li>
+          {/* overflow-hidden: whatever the text, the cell keeps the photos' size. */}
           <a
             href={instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex aspect-2/3 flex-col justify-between bg-ink p-3 text-cream transition-colors hover:bg-ink-raised hover:text-cream md:p-4.5"
+            className="flex aspect-2/3 flex-col justify-between overflow-hidden bg-ink p-3 text-cream transition-colors hover:bg-ink-raised hover:text-cream md:p-4.5"
           >
             <SocialIcon name="instagram" />
-            <span>
+            <span className="min-w-0">
               <span className="block font-display text-[17px] leading-[1.12] font-light md:text-[22px] lg:text-[24px]">
                 {copy.instagram}
               </span>
-              {/* The handle only fits on one line once the cells are wide enough. */}
-              <span className="mt-2.5 hidden items-center gap-1.5 text-[11px] tracking-[0.12em] text-on-dark-intro xl:flex">
-                {instagram.handle}
+              {/* The handle shows once the cells are wide enough, and shortens with
+                  an ellipsis rather than running past the cell's edge. */}
+              <span className="mt-2.5 hidden min-w-0 items-center gap-1.5 text-[11px] tracking-[0.12em] text-on-dark-intro xl:flex">
+                <span className="truncate">{instagram.handle}</span>
                 <span aria-hidden="true">↗</span>
               </span>
             </span>
@@ -176,7 +181,11 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
         className="gallery-viewer m-0 size-full max-h-none max-w-none overflow-y-auto border-0 bg-ink p-0 text-cream backdrop:bg-ink"
       >
         {current ? (
-          <div className="flex min-h-full flex-col">
+          // Four rows that always fit the screen: the bar, the photo, its caption
+          // and the controls. The photo takes whatever height the others leave,
+          // so a longer caption shrinks it a little instead of pushing the viewer
+          // past the bottom of the screen.
+          <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto_auto]">
             <div className="flex items-center justify-between gap-4 py-2 pr-2 pl-5 md:px-8 md:py-4.5">
               <p className="flex items-baseline gap-3.5">
                 <span className="font-display text-[22px] tracking-[0.02em] md:text-[24px]">
@@ -197,63 +206,78 @@ export function GalleryGrid({ photos, copy, instagram }: Props) {
             <div
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
-              className="flex flex-1 touch-pan-y items-center justify-center md:gap-12 md:px-8"
+              className="flex min-h-0 touch-pan-y items-center justify-center md:gap-12 md:px-8"
             >
               <button type="button" aria-label={copy.previous} onClick={() => step(-1)} className={`${ROUND} hidden md:grid`}>
                 <Icon d={PREVIOUS} />
               </button>
-              {/* The caption below says what the photo shows, and is announced as it changes. */}
-              <Image
-                src={current.src}
-                alt=""
-                width={1024}
-                height={1536}
-                className="block h-auto max-h-[calc(100dvh_-_210px)] w-auto max-w-full bg-ink-raised md:max-h-[min(720px,calc(100dvh_-_250px))]"
-              />
+              <div className="flex h-full min-h-0 min-w-0 flex-1 items-center justify-center">
+                {/* The caption below says what the photo shows, and is announced as it changes. */}
+                <Image
+                  src={current.src}
+                  alt=""
+                  width={1024}
+                  height={1536}
+                  className="block h-auto max-h-full w-auto max-w-full bg-ink-raised"
+                />
+              </div>
               <button type="button" aria-label={copy.next} onClick={() => step(1)} className={`${ROUND} hidden md:grid`}>
                 <Icon d={NEXT} />
               </button>
             </div>
 
-            <p
-              aria-live="polite"
-              className="mx-auto w-full max-w-[560px] px-5 pt-4 font-display text-[19px] leading-[1.3] font-light md:px-6 md:pt-4.5 md:text-center md:text-[21px]"
-            >
-              {current.alt}
-            </p>
-
-            {/* On a phone: arrows either side of how far through the photos you are. */}
-            <div className="flex items-center gap-4 px-5 pt-4 pb-6 md:hidden">
-              <button type="button" aria-label={copy.previous} onClick={() => step(-1)} className={`${ROUND} grid`}>
-                <Icon d={PREVIOUS} />
-              </button>
-              <div aria-hidden="true" className="h-px flex-1 bg-rule-dark">
-                <div
-                  className="h-px bg-cream transition-[width] duration-300"
-                  style={{ width: `${((index + 1) / shown.length) * 100}%` }}
-                />
-              </div>
-              <button type="button" aria-label={copy.next} onClick={() => step(1)} className={`${ROUND} grid`}>
-                <Icon d={NEXT} />
-              </button>
+            {/* Two lines are always kept for the caption, so the photo stays the same
+                size whether the caption is short or long. */}
+            <div className="px-5 pt-4 md:px-6 md:pt-4.5">
+              <p
+                aria-live="polite"
+                className="mx-auto line-clamp-3 min-h-[2.6em] max-w-[560px] font-display text-[19px] leading-[1.3] font-light md:line-clamp-2 md:text-center md:text-[21px]"
+              >
+                {current.alt}
+              </p>
             </div>
 
-            {/* On a wider screen: every photo as a thumbnail, to jump straight to one. */}
-            <div className="hidden justify-center gap-2 overflow-x-auto px-8 pt-4.5 pb-6.5 md:flex">
-              {shown.map((photo, i) => (
-                <button
-                  key={photo.src}
-                  type="button"
-                  aria-label={copy.goTo.replace("{n}", String(i + 1)).replace("{total}", String(shown.length))}
-                  aria-current={i === index ? "true" : undefined}
-                  onClick={() => setOpen(i)}
-                  className={`relative h-15 w-10 shrink-0 cursor-pointer overflow-hidden bg-ink-raised transition-opacity ${
-                    i === index ? "opacity-100 ring-1 ring-cream ring-offset-2 ring-offset-ink" : "opacity-45 hover:opacity-80"
-                  }`}
-                >
-                  <Image src={photo.thumb} alt="" fill sizes="40px" className="object-cover" />
+            <div>
+              {/* On a phone: arrows either side of how far through the photos you are. */}
+              <div className="flex items-center gap-4 px-5 pt-4 pb-6 md:hidden">
+                <button type="button" aria-label={copy.previous} onClick={() => step(-1)} className={`${ROUND} grid`}>
+                  <Icon d={PREVIOUS} />
                 </button>
-              ))}
+                <div aria-hidden="true" className="h-px flex-1 bg-rule-dark">
+                  <div
+                    className="h-px bg-cream transition-[width] duration-300"
+                    style={{ width: `${((index + 1) / shown.length) * 100}%` }}
+                  />
+                </div>
+                <button type="button" aria-label={copy.next} onClick={() => step(1)} className={`${ROUND} grid`}>
+                  <Icon d={NEXT} />
+                </button>
+              </div>
+
+              {/* On a wider screen: every photo as a thumbnail, to jump straight to
+                  one. Narrower than the strip, it scrolls sideways, starting from
+                  the first photo, with no scrollbar adding space underneath. */}
+              <div
+                ref={strip}
+                className="hidden overflow-x-auto px-8 pt-4.5 pb-6.5 [scrollbar-width:none] md:block [&::-webkit-scrollbar]:hidden"
+              >
+                <div className="mx-auto flex w-max gap-2">
+                  {shown.map((photo, i) => (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      aria-label={copy.goTo.replace("{n}", String(i + 1)).replace("{total}", String(shown.length))}
+                      aria-current={i === index ? "true" : undefined}
+                      onClick={() => setOpen(i)}
+                      className={`relative h-15 w-10 shrink-0 cursor-pointer overflow-hidden bg-ink-raised transition-opacity ${
+                        i === index ? "opacity-100 ring-1 ring-cream ring-offset-2 ring-offset-ink" : "opacity-45 hover:opacity-80"
+                      }`}
+                    >
+                      <Image src={photo.thumb} alt="" fill sizes="40px" className="object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         ) : null}
