@@ -207,6 +207,7 @@
     "errorPhone": "Please enter a valid WhatsApp number.",
     "opening": "Opening WhatsApp…",
     "prefillIntro": "Hi Yai, I'd like to request an appointment.",
+    "prefillOffer": "Offer",
     "prefillName": "Name",
     "prefillPhone": "WhatsApp",
     "prefillTreatment": "Treatment",
